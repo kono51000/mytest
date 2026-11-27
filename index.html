@@ -1,0 +1,620 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>พัตต์กอล์ฟคำศัพท์ — Putt Golf</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf2e9;color:#173a32;font-family:system-ui,-apple-system,sans-serif}main{max-width:1100px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:26px}small,.eyebrow{font-size:11px;letter-spacing:2px;color:#58756b}select,button{font:inherit;border:0;border-radius:12px;padding:12px;cursor:pointer}select{background:white;color:#173a32}.stats{display:flex;gap:20px;font-size:14px;margin:20px 0}.stats strong{font-size:23px}.layout{display:grid;grid-template-columns:1fr 285px;gap:20px}.course{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 40px #173a3210}.question{padding:22px;text-align:center}.question h2{margin:8px 0;font-size:26px}.blank{color:#c36b33}canvas{width:100%;display:block;touch-action:none;background:#6eaa72}.panel{background:#fff;border-radius:24px;padding:22px}label{display:block;margin-top:20px;font-weight:600;font-size:14px}input{width:100%;accent-color:#247358;margin:14px 0}button.primary{background:#215e48;color:white;width:100%;font-weight:700;margin-top:18px}button:disabled{opacity:.45;cursor:default}.hint{font-size:13px;line-height:1.8;color:#58756b}.feedback{min-height:112px;padding-top:18px;line-height:1.7;font-size:14px}.feedback strong{display:block;font-size:22px}.legend{font-size:12px;padding:14px 20px;color:#58756b}#result{background:white;border-radius:24px;padding:30px;margin-top:20px}#result h2{margin-top:0}.review{display:grid;gap:10px}.review div{padding:12px;background:#f0f5ef;border-radius:12px;font-size:14px}.hidden{display:none!important}footer{font-size:12px;color:#58756b;margin-top:18px}button.secondary{background:#eaf1e6;color:#215e48;margin-top:10px;width:100%}@media(max-width:760px){main{padding:14px}h1{font-size:21px}.layout{grid-template-columns:1fr}.panel{padding:18px}header{align-items:flex-start}.stats{gap:15px;margin:14px 0}.question{padding:15px}.question h2{font-size:23px}.feedback{min-height:0}label{margin-top:10px}.hint{margin:8px 0}canvas{max-height:440px}.eyebrow{letter-spacing:1px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+ruby{ruby-position:over}rt{font-size:.48em;font-weight:400;letter-spacing:0}.question h2{line-height:2.2}.feedback ruby,.review ruby{line-height:2.1}
+
+.certificate-form{margin:24px 0;padding:20px;background:#edf3eb;border-radius:16px}
+.certificate-form input{display:block;max-width:460px;padding:12px;border:1px solid #b4c9bb;border-radius:8px;background:white;font:inherit}
+.cert-dialog{border:0;border-radius:18px;width:min(950px,96vw);max-height:94vh;padding:20px;background:#edf2e9;color:#173a32}
+.cert-dialog::backdrop{background:#142c24b3}
+.cert-actions{display:flex;justify-content:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cert-actions button{background:#215e48;color:white}
+.certificate{position:relative;padding:54px 40px;text-align:center;background:#fffdf4;border:8px double #a88742;outline:1px solid #a88742;outline-offset:-20px;overflow-wrap:anywhere}
+.certificate .cert-brand{font-size:12px;letter-spacing:3px;color:#7c6639}
+.certificate h2{font-size:42px;margin:20px 0 0;color:#215e48}
+.certificate .cert-name{font-size:32px;font-weight:700;border-bottom:1px solid #c4b37e;max-width:650px;margin:24px auto;padding:8px;white-space:pre-wrap}
+.certificate .cert-score{font-size:28px;font-weight:700;margin:20px}
+.certificate p{line-height:1.8;margin:10px 0}
+.certificate .cert-note{font-size:11px;color:#716b57;margin-top:30px}
+@media(max-width:600px){.certificate{padding:35px 23px}.certificate h2{font-size:30px}.certificate .cert-name{font-size:24px}.cert-dialog{padding:12px}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body{background:white}
+ body>main{display:none!important}
+ .cert-dialog[open]{position:static;width:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:visible;background:white}
+ .cert-actions{display:none!important}
+ .certificate{padding:15mm 10mm;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .certificate h2{font-size:36pt}
+ .certificate .cert-name{font-size:25pt}
+}
+
+canvas{max-height:none;aspect-ratio:8 / 7}.stats{flex-wrap:wrap;align-items:center}.question h2{line-height:1.4}.hint{line-height:1.9}.feedback{min-height:90px}@media(max-width:760px){.layout{gap:14px}.question{padding:14px}.question h2{font-size:25px}}</style><main>
+<header><div><div class="eyebrow">ฝึกภาษาญี่ปุ่น · PUTT CLUB</div><h1>พัตต์กอล์ฟคำศัพท์ ⛳</h1></div><span class="eyebrow">สี · วัน · คำศัพท์ · 23 ข้อ</span></header>
+<div class="stats"><span>ข้อ <strong id="questionCount">1 / 23</strong></span><span>จำนวนครั้งที่ตี <strong id="shots">0</strong></span><span>🍃 ไม่มีลม</span><span id="timer" role="timer" aria-live="off"></span></div>
+<div class="layout" id="game">
+<section class="course"><div class="question"><small>เลือกหลุมคำตอบที่ถูกต้อง</small><h2 id="questionText" lang="th"></h2></div>
+<canvas id="field" width="800" height="700" aria-label="สนามพัตต์กอล์ฟ เลือกหลุมคำตอบ แตะเพื่อเล็ง ใช้แถบเลื่อนปรับทิศทาง"></canvas>
+<div class="legend">ลูกศรบนหญ้าบอกทิศทาง ลูกศรยาวแสดงแรงที่มากกว่า · สุ่มลายหญ้าใหม่ในแต่ละข้อ · ชนขอบหรือกำแพงแล้วลูกจะกระเด้ง</div></section>
+<aside class="panel"><div class="eyebrow">ตั้งค่าการพัตต์</div>
+<label for="angle">ทิศทาง <span id="angleValue"></span></label><input id="angle" type="range" min="-180" max="180" value="0">
+<p class="hint">แรงตีคงที่ · ปรับเฉพาะทิศทาง</p>
+<button id="shoot" class="primary">พัตต์! ↗</button><button id="next" class="secondary hidden">ดูผล / สร้างเกียรติบัตร →</button>
+<p class="hint">① อ่านคำถามแล้วเลือกคำตอบที่ถูกต้อง<br>คำถามเรื่องวัน: เลือกสีประจำวันของไทย<br>② ปรับทิศทางแล้วพัตต์ด้วยแรงคงที่<br>③ พัตต์จากจุดที่ลูกหยุดจนลงหลุมที่ถูก<br>ลายหญ้าสุ่มทิศทางและแรงในแต่ละบริเวณ ลูกจึงโค้งได้ ไม่มีลม<br>ตัวตุ่นจะเริ่มโผล่หลัง 5 วินาที และโผล่ทุก 5 วินาที ครั้งละ 3 วินาที ถ้าชน ลูกจะกระเด้ง!<br>หลุมผิด: กลับจุดเริ่มต้นแล้วตีต่อ โดยไม่ล้างจำนวนครั้งที่ตี<br>กด Space เพื่อพัตต์ได้เช่นกัน</p>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<button id="restart" class="secondary">เริ่มใหม่</button></aside></div>
+<section id="result" class="hidden" aria-live="polite"></section>
+<footer>สุ่มลำดับคำถามและคำตอบทั้งหมด 23 ข้อ · นับทุกครั้งที่ตี · ตีให้น้อยที่สุด · ลูกที่เร็วเกินไปจะผ่านปากหลุม · ชื่อสำหรับเกียรติบัตรใช้บนอุปกรณ์นี้เท่านั้น</footer>
+</main><dialog id="certificateDialog" class="cert-dialog" aria-labelledby="certificateTitle">
+<div class="cert-actions"><button id="printCertificate" type="button">พิมพ์ / บันทึกเป็น PDF</button></div>
+<article class="certificate">
+<div class="cert-brand">PUTT GOLF · JAPANESE PRACTICE</div>
+<h2 id="certificateTitle">เกียรติบัตรการฝึกฝน</h2>
+<p>ขอมอบเกียรติบัตรฉบับนี้ให้แก่</p>
+<div id="certificateName" class="cert-name"></div>
+<p>เพื่อแสดงว่าได้ทำกิจกรรมฝึกคำศัพท์ภาษาญี่ปุ่นผ่านเกมพัตต์กอล์ฟครบ 1 รอบ</p>
+<p>ชุดฝึกสี วัน และคำศัพท์ · จำนวน 23 ข้อ</p>
+<div id="certificateScore" class="cert-score"></div>
+<p id="certificateDifficulty"></p>
+<p id="certificateDate"></p>
+<p class="cert-note">เกียรติบัตรนี้เป็นบันทึกการฝึกฝนในเกม</p>
+</article></dialog>
+
+<script>'use strict';
+const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d');
+const W=800,H=700,R=8,BORDER=32;
+const tee={x:400,y:605};
+const questions=[
+  [
+    "ปินคุ",
+    [
+      "สีชมพู",
+      "สีน้ำเงิน",
+      "สีฟ้า",
+      "สีเขียว"
+    ],
+    "สีชมพู",
+    1
+  ],
+  [
+    "โอะเลนจิ",
+    [
+      "สีส้ม",
+      "สีชมพู",
+      "สีเหลือง",
+      "สีฟ้า"
+    ],
+    "สีส้ม",
+    1
+  ],
+  [
+    "คุโระ",
+    [
+      "สีม่วง",
+      "สีดำ",
+      "สีขาว",
+      "สีแดง"
+    ],
+    "สีดำ",
+    2
+  ],
+  [
+    "อะโอะ",
+    [
+      "สีดำ",
+      "สีน้ำเงิน",
+      "สีเขียว",
+      "สีขาว"
+    ],
+    "สีน้ำเงิน",
+    2
+  ],
+  [
+    "ชิโระ",
+    [
+      "สีแดง",
+      "สีขาว",
+      "สีชมพู",
+      "สีน้ำเงิน"
+    ],
+    "สีขาว",
+    2
+  ],
+  [
+    "มุระซะคิ",
+    [
+      "สีส้ม",
+      "สีม่วง",
+      "สีแดง",
+      "สีเหลือง"
+    ],
+    "สีม่วง",
+    2
+  ],
+  [
+    "มิโดะริ",
+    [
+      "สีส้ม",
+      "สีชมพู",
+      "สีเขียว",
+      "สีขาว"
+    ],
+    "สีเขียว",
+    3
+  ],
+  [
+    "อะคะ",
+    [
+      "สีน้ำเงิน",
+      "สีดำ",
+      "สีแดง",
+      "สีเหลือง"
+    ],
+    "สีแดง",
+    3
+  ],
+  [
+    "มิสุอิโระ",
+    [
+      "สีเขียว",
+      "สีม่วง",
+      "สีส้ม",
+      "สีฟ้า"
+    ],
+    "สีฟ้า",
+    4
+  ],
+  [
+    "คีโระ",
+    [
+      "สีฟ้า",
+      "สีดำ",
+      "สีม่วง",
+      "สีเหลือง"
+    ],
+    "สีเหลือง",
+    4
+  ],
+  [
+    "นิชิโยบิ",
+    [
+      "อะคะ",
+      "ปินคุ",
+      "อะโอะ",
+      "โอะเลนจิ"
+    ],
+    "อะคะ",
+    1
+  ],
+  [
+    "โดโยบิ",
+    [
+      "มุระซะคิ",
+      "คีโระ",
+      "ปินคุ",
+      "มิโดะริ"
+    ],
+    "มุระซะคิ",
+    1
+  ],
+  [
+    "โมกุโยบิ",
+    [
+      "โอะเลนจิ",
+      "อะคะ",
+      "คีโระ",
+      "อะโอะ"
+    ],
+    "โอะเลนจิ",
+    1
+  ],
+  [
+    "ซุยโยบิ",
+    [
+      "มุระซะคิ",
+      "มิโดะริ",
+      "อะคะ",
+      "ปินคุ"
+    ],
+    "มิโดะริ",
+    2
+  ],
+  [
+    "คินโยบิ",
+    [
+      "มุระซะคิ",
+      "โอะเลนจิ",
+      "อะโอะ",
+      "คีโระ"
+    ],
+    "อะโอะ",
+    3
+  ],
+  [
+    "คาโยบิ",
+    [
+      "มิโดะริ",
+      "โอะเลนจิ",
+      "อะคะ",
+      "ปินคุ"
+    ],
+    "ปินคุ",
+    4
+  ],
+  [
+    "เก็ตสึโยบิ",
+    [
+      "อะโอะ",
+      "มิโดะริ",
+      "มุระซะคิ",
+      "คีโระ"
+    ],
+    "คีโระ",
+    4
+  ],
+  [
+    "จะทานแล้วนะครับ",
+    [
+      "เปะโคะเปะโคะ",
+      "โออิชี่",
+      "อิตะดะคิมัส",
+      "โกะจิโซซามะ"
+    ],
+    "อิตะดะคิมัส",
+    3
+  ],
+  [
+    "ข้าว",
+    [
+      "โออิชี่",
+      "โกะฮัง",
+      "อิตะดะคิมัส",
+      "เปะโคะเปะโคะ"
+    ],
+    "โกะฮัง",
+    2
+  ],
+  [
+    "ขอบคุณสำหรับอาหาร",
+    [
+      "อิตะดะคิมัส",
+      "โกะจิโซซามะ",
+      "โกะฮัง",
+      "โออิชี่"
+    ],
+    "โกะจิโซซามะ",
+    2
+  ],
+  [
+    "หิวมากแล้ว",
+    [
+      "โกะจิโซซามะ",
+      "โกะฮัง",
+      "อิตะดะคิมัส",
+      "เปะโคะเปะโคะ"
+    ],
+    "เปะโคะเปะโคะ",
+    4
+  ],
+  [
+    "อร่อย",
+    [
+      "เปะโคะเปะโคะ",
+      "โออิชี่",
+      "โกะจิโซซามะ",
+      "โกะฮัง"
+    ],
+    "โออิชี่",
+    2
+  ],
+  [
+    "โอมาเอะ",
+    [
+      "มึง",
+      "กู",
+      "เมียน้อย",
+      "เซนเซ"
+    ],
+    "มึง",
+    1
+  ]
+];
+function shuffle(array){
+ const result=array.slice();
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}
+ return result;
+}
+let round=[],questionIndex=0,holeShots=0,answers=[],holeStartedAt=0;
+const cups=[{x:135,y:165,label:'小'},{x:310,y:125,label:'山'},{x:505,y:160,label:'人'},{x:665,y:265,label:'ム'}];
+const walls=[{x:125,y:445,w:175,h:18},{x:510,y:445,w:165,h:18}];
+const moleSpots=[{x:390,y:380},{x:190,y:350},{x:600,y:355},{x:400,y:505},{x:160,y:540}];
+let ball,phase,shots,startedAt,lastTime,frame=0,accumulator=0,elapsed=0;
+let mole=null,moleCycle=0,wrongCount=0,wallBounces=0,moleBounces=0,completedRound=null;
+let trail=[];
+let particles=[],rings=[],celebration=0,fireworkStage=0;
+const reduceEffects=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const effectColors=['#ffe36e','#ff7899','#73ebd0','#8cc8ff','#e7a2ff','#ffffff'];
+function burst(x,y,count=20,success=false){
+  rings.push({x,y,age:0,life:success?1.1:.35,success});
+  if(reduceEffects)return;
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,speed=(success?100:35)+Math.random()*(success?330:100);
+    particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed-(success?100:15),
+      age:0,life:success?1.2+Math.random()*1.7:.25+Math.random()*.3,
+      size:success?4+Math.random()*6:2+Math.random()*3,
+      spin:Math.random()*6,rotation:Math.random()*Math.PI*2,
+      color:success?effectColors[i%effectColors.length]:'#fff6bc'});
+  }
+  if(particles.length>600)particles.splice(0,particles.length-600);
+}
+function updateEffects(dt){
+  for(const p of particles){p.age+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=170*dt;p.rotation+=p.spin*dt;}
+  particles=particles.filter(p=>p.age<p.life);
+  rings.forEach(r=>r.age+=dt);rings=rings.filter(r=>r.age<r.life);
+  if(celebration>0){
+    celebration=Math.max(0,celebration-dt);
+    if(!reduceEffects&&fireworkStage<3&&celebration<3.1-fireworkStage*.45){
+      burst([160,640,400][fireworkStage],[210,200,100][fireworkStage],75,true);fireworkStage++;
+    }
+  }
+}
+function drawEffects(){
+  ctx.save();
+  for(const r of rings){
+    const progress=r.age/r.life;
+    ctx.globalAlpha=1-progress;ctx.strokeStyle=r.success?'#ffe57c':'#fff0a3';
+    ctx.lineWidth=r.success?5:3;ctx.beginPath();ctx.arc(r.x,r.y,12+progress*(r.success?125:32),0,Math.PI*2);ctx.stroke();
+  }
+  for(const p of particles){
+    ctx.save();ctx.globalAlpha=Math.min(1,(p.life-p.age)*2);ctx.translate(p.x,p.y);ctx.rotate(p.rotation);
+    ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.55);ctx.restore();
+  }
+  if(celebration>0){
+    ctx.globalAlpha=Math.min(1,celebration);roundedRect(160,330,480,116,24,'#163e32ed');
+    ctx.shadowColor='#ffd36a';ctx.shadowBlur=reduceEffects?0:16;
+    ctx.fillStyle='#ffe38b';ctx.textAlign='center';ctx.font='bold 43px system-ui';ctx.fillText('ลงหลุมแล้ว! ⛳',400,382);
+    ctx.shadowBlur=0;ctx.fillStyle='white';ctx.font='20px system-ui';ctx.fillText(`ยอดเยี่ยม! ข้อนี้ ${holeShots} ครั้ง`,400,420);
+  }
+  ctx.restore();
+}
+const GRAIN_COLS=12,GRAIN_ROWS=11;
+let grain=[];
+function randomizeGrain(){
+  grain=Array.from({length:GRAIN_COLS*GRAIN_ROWS},()=>{
+    const direction=Math.random()*Math.PI*2,strength=45+Math.random()*45;
+    return {x:Math.cos(direction)*strength,y:Math.sin(direction)*strength};
+  });
+}
+function grassAt(x,y){
+  // Smoothly blend fixed random patches so the visible arrows match the physics.
+  const gx=Math.max(0,Math.min(GRAIN_COLS-1,x/W*(GRAIN_COLS-1)));
+  const gy=Math.max(0,Math.min(GRAIN_ROWS-1,y/H*(GRAIN_ROWS-1)));
+  const ix=Math.min(GRAIN_COLS-2,Math.floor(gx)),iy=Math.min(GRAIN_ROWS-2,Math.floor(gy));
+  const tx=gx-ix,ty=gy-iy;
+  const a=grain[iy*GRAIN_COLS+ix],b=grain[iy*GRAIN_COLS+ix+1];
+  const c=grain[(iy+1)*GRAIN_COLS+ix],d=grain[(iy+1)*GRAIN_COLS+ix+1];
+  return {x:(a.x*(1-tx)+b.x*tx)*(1-ty)+(c.x*(1-tx)+d.x*tx)*ty,
+          y:(a.y*(1-tx)+b.y*tx)*(1-ty)+(c.y*(1-tx)+d.y*tx)*ty};
+}
+function angle(){return Number($('angle').value)*Math.PI/180}
+function setFeedback(text){$('feedback').textContent=text}
+function controls(){
+  $('angleValue').textContent=$('angle').value+'°';
+}
+function ready(message){
+  phase='aim';ball.vx=ball.vy=0;trail=[];
+  $('shoot').disabled=false;$('angle').disabled=false;
+  if(message)setFeedback(message);
+}
+function loadQuestion(){
+  particles=[];rings=[];celebration=0;fireworkStage=0;
+  randomizeGrain();holeShots=0;
+  ball={...tee,vx:0,vy:0};phase='aim';mole=null;moleCycle=0;trail=[];accumulator=0;
+  holeStartedAt=performance.now();
+  const q=round[questionIndex],choices=shuffle(q[1]);
+  cups.forEach((c,i)=>c.label=choices[i]);
+  $('questionText').textContent=q[0];$('questionCount').textContent=`${questionIndex+1} / ${round.length}`;
+  $('next').classList.add('hidden');$('restart').classList.remove('hidden');
+  $('angle').value=0;ready('แตะสนามเพื่อเล็ง แล้วกดตีลูกด้วยแรงคงที่');controls();
+}
+function reset(){
+  cancelAnimationFrame(frame);
+  round=shuffle(questions);questionIndex=0;answers=[];
+  shots=wrongCount=wallBounces=moleBounces=0;elapsed=0;completedRound=null;
+  startedAt=lastTime=performance.now();
+  $('shots').textContent='0';$('result').classList.add('hidden');
+  loadQuestion();frame=requestAnimationFrame(tick);
+}
+function shoot(){
+  if(phase!=='aim')return;
+  phase='rolling';shots++;holeShots++;$('shots').textContent=shots;
+  const speed=340,a=angle();
+  ball.vx=Math.sin(a)*speed;ball.vy=-Math.cos(a)*speed;
+  $('shoot').disabled=true;$('angle').disabled=true;
+  setFeedback('ลูกกำลังกลิ้ง…');trail=[];
+}
+function spawnMole(now){
+  now=Math.max(now,holeStartedAt);
+  const cycle=Math.floor((now-holeStartedAt)/5000);
+  const inWindow=cycle>0&&(now-holeStartedAt)%5000<3000;
+  if(phase==='cleared'){mole=null;return}
+  if(inWindow&&cycle!==moleCycle){
+    moleCycle=cycle;
+    const safe=moleSpots.filter(p=>Math.hypot(p.x-ball.x,p.y-ball.y)>65);
+    const p=safe[(cycle-1)%safe.length];
+    mole=p?{...p,r:25}:null;
+  }
+  if(!inWindow)mole=null;
+  const left=Math.ceil((5000-(now-holeStartedAt)%5000)/1000);
+  $('timer').textContent=mole?'ตัวตุ่นโผล่มาแล้ว!':`ตัวตุ่นจะโผล่ใน ${left} วิ`;
+}
+function reflect(nx,ny,restitution){
+  const dot=ball.vx*nx+ball.vy*ny;
+  if(dot<0){ball.vx-=(1+restitution)*dot*nx;ball.vy-=(1+restitution)*dot*ny;if(dot < -35)burst(ball.x,ball.y,12);return true}
+  return false;
+}
+function collideWall(w){
+  const closestX=Math.max(w.x,Math.min(w.x+w.w,ball.x));
+  const closestY=Math.max(w.y,Math.min(w.y+w.h,ball.y));
+  let dx=ball.x-closestX,dy=ball.y-closestY,d=Math.hypot(dx,dy);
+  if(d>=R)return;
+  if(d===0){
+    const faces=[{d:ball.x-w.x,nx:-1,ny:0},{d:w.x+w.w-ball.x,nx:1,ny:0},{d:ball.y-w.y,nx:0,ny:-1},{d:w.y+w.h-ball.y,nx:0,ny:1}].sort((a,b)=>a.d-b.d);
+    const f=faces[0];ball.x+=f.nx*(f.d+R);ball.y+=f.ny*(f.d+R);
+    if(reflect(f.nx,f.ny,.78))wallBounces++;return;
+  }
+  const nx=dx/d,ny=dy/d;
+  ball.x+=nx*(R-d);ball.y+=ny*(R-d);
+  if(reflect(nx,ny,.78))wallBounces++;
+}
+function physics(dt){
+  if(phase!=='rolling')return;
+  const g=grassAt(ball.x,ball.y);
+  ball.vx+=g.x*dt;ball.vy+=g.y*dt;
+  const speed=Math.hypot(ball.vx,ball.vy),next=Math.max(0,speed-105*dt);
+  if(speed){ball.vx*=next/speed;ball.vy*=next/speed}
+  ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;
+  if(ball.x<BORDER+R){ball.x=BORDER+R;if(reflect(1,0,.8))wallBounces++}
+  if(ball.x>W-BORDER-R){ball.x=W-BORDER-R;if(reflect(-1,0,.8))wallBounces++}
+  if(ball.y<BORDER+R){ball.y=BORDER+R;if(reflect(0,1,.8))wallBounces++}
+  if(ball.y>H-BORDER-R){ball.y=H-BORDER-R;if(reflect(0,-1,.8))wallBounces++}
+  walls.forEach(collideWall);
+  if(mole){
+    const dx=ball.x-mole.x,dy=ball.y-mole.y,d=Math.hypot(dx,dy),min=R+mole.r;
+    if(d<min){
+      const nx=d?dx/d:1,ny=d?dy/d:0;
+      ball.x=mole.x+nx*min;ball.y=mole.y+ny*min;
+      if(reflect(nx,ny,1.05)){moleBounces++;setFeedback('ชนตัวตุ่น! ลูกกระเด้งแล้ว')}
+    }
+  }
+  for(const c of cups){
+    if(Math.hypot(ball.x-c.x,ball.y-c.y)<20&&Math.hypot(ball.vx,ball.vy)<290){
+      if(c.label===round[questionIndex][2]){ball.x=c.x;ball.y=c.y;complete();return}
+      wrongCount++;burst(c.x,c.y,25);ball.x=tee.x;ball.y=tee.y;
+      ready('หลุมนี้ไม่ใช่คำตอบ กลับไปตีต่อที่จุดเริ่มต้น จำนวนครั้งที่ตียังคงเดิม');return;
+    }
+  }
+  if(Math.hypot(ball.vx,ball.vy)<7)ready('ลูกหยุดแล้ว ตีต่อจากจุดนี้ได้เลย');
+}
+function tick(now){
+  const dt=Math.max(0,Math.min(.05,(now-lastTime)/1000));lastTime=now;
+  if(phase!=='cleared'){
+    elapsed=(now-startedAt)/1000;spawnMole(now);
+    accumulator+=dt;
+    while(accumulator>=1/120){physics(1/120);accumulator-=1/120}
+  }
+  if(phase==='rolling'){trail.push({x:ball.x,y:ball.y});if(trail.length>22)trail.shift()}
+  updateEffects(dt);draw();frame=requestAnimationFrame(tick);
+}
+function roundedRect(x,y,w,h,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  roundedRect(12,12,W-24,H-24,28,'#c5b799');
+  roundedRect(26,26,W-52,H-52,18,'#44815c');
+  ctx.save();ctx.beginPath();ctx.roundRect(32,32,W-64,H-64,12);ctx.clip();
+  for(let i=0;i<14;i++){ctx.fillStyle=i%2?'#75af79':'#6ca371';ctx.fillRect(32,32+i*48,W-64,48)}
+  // Repeated small grain arrows describe the local surface, not the shot path.
+  for(let y=65;y<650;y+=42)for(let x=65;x<750;x+=45){
+    const g=grassAt(x,y),a=Math.atan2(g.y,g.x);
+    ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle='#315d3e65';ctx.lineWidth=2;
+    const length=5+Math.hypot(g.x,g.y)/12;
+    ctx.beginPath();ctx.moveTo(-length,0);ctx.lineTo(length,0);ctx.lineTo(length-4,-4);ctx.moveTo(length,0);ctx.lineTo(length-4,4);ctx.stroke();ctx.restore();
+  }
+  ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.ellipse(tee.x,tee.y+2,46,24,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffffff99';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('TEE',tee.x,tee.y+37);
+  walls.forEach(w=>{roundedRect(w.x,w.y+5,w.w,w.h,5,'#20432c44');roundedRect(w.x,w.y,w.w,w.h,5,'#e4d7b6');roundedRect(w.x+3,w.y+2,w.w-6,4,2,'#f9edd4')});
+  cups.forEach(c=>{
+    ctx.fillStyle='#b9d695';ctx.beginPath();ctx.arc(c.x,c.y,37,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#eff5da';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#173f32';ctx.beginPath();ctx.ellipse(c.x,c.y,21,17,0,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x,c.y-5);ctx.lineTo(c.x,c.y-52);ctx.stroke();
+    roundedRect(c.x-78,c.y-85,156,38,9,'#fffdf0');
+    ctx.fillStyle='#214d38';ctx.font='bold 25px system-ui';
+    let labelSize=25;
+    while(ctx.measureText(c.label).width>140&&labelSize>12){labelSize--;ctx.font=`bold ${labelSize}px system-ui`;}
+    ctx.textBaseline='middle';ctx.fillText(c.label,c.x,c.y-65);ctx.textBaseline='alphabetic';
+  });
+  if(mole){
+    ctx.fillStyle='#284b36';ctx.beginPath();ctx.ellipse(mole.x,mole.y+12,33,15,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#997349';ctx.beginPath();ctx.ellipse(mole.x,mole.y-2,24,27,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#e3ba92';ctx.beginPath();ctx.ellipse(mole.x,mole.y+6,15,10,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#2e291e';[-8,8].forEach(dx=>{ctx.beginPath();ctx.arc(mole.x+dx,mole.y-8,3,0,Math.PI*2);ctx.fill()});
+    ctx.fillStyle='#df9c93';ctx.beginPath();ctx.ellipse(mole.x,mole.y+2,6,4,0,0,Math.PI*2);ctx.fill();
+  }
+  if(trail.length>1){ctx.strokeStyle='#fff5';ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+  if(phase==='aim'){
+    ctx.save();ctx.translate(ball.x,ball.y);ctx.rotate(angle());
+    ctx.strokeStyle='white';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(0,-15);ctx.lineTo(0,-48);ctx.moveTo(-9,-38);ctx.lineTo(0,-48);ctx.lineTo(9,-38);ctx.stroke();ctx.restore();
+  }
+  ctx.fillStyle='#183b3255';ctx.beginPath();ctx.ellipse(ball.x+2,ball.y+5,10,6,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='white';ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  drawEffects();
+}
+function complete(){
+  phase='cleared';ball.vx=ball.vy=0;mole=null;
+  celebration=3.6;fireworkStage=0;burst(ball.x,ball.y,150,true);
+  $('shoot').disabled=true;$('restart').classList.add('hidden');
+  $('timer').textContent='จบแล้ว';
+  const q=round[questionIndex];
+  setFeedback(`ถูกต้อง! ${q[0]} → ${q[2]} · ข้อนี้ตี ${holeShots} ครั้ง`);
+  answers.push({question:q[0],answer:q[2],shots:holeShots});
+  $('next').textContent=questionIndex<round.length-1?'ข้อต่อไป →':'ดูผล / สร้างเกียรติบัตร →';
+  $('next').classList.remove('hidden');
+  completedRound={total:round.length,shots,time:Math.round(elapsed),wrongCount,wallBounces,moleBounces,
+    date:new Intl.DateTimeFormat('th-TH',{dateStyle:'long',timeZone:'Asia/Bangkok'}).format(new Date())};
+}
+function showResult(){
+  if(phase!=='cleared')return;
+  $('next').classList.add('hidden');
+  const r=$('result');r.replaceChildren();r.classList.remove('hidden');
+  const h=document.createElement('h2');h.textContent='จบการฝึกพัตต์! ⛳';
+  const p=document.createElement('p');p.textContent=`ใช้ทั้งหมด ${completedRound.shots} ครั้ง · เวลา ${completedRound.time} วินาที · ยิ่งตีน้อย ยิ่งดี`;
+  const answer=document.createElement('div');answer.className='review';
+  answers.forEach((item,i)=>{const row=document.createElement('div');row.textContent=`${i+1}. ${item.question} → ${item.answer} · ${item.shots} ครั้ง`;answer.append(row)});
+  r.append(h,p,answer);addCertificateForm(r);
+  const b=document.createElement('button');b.className='secondary';b.textContent='เล่นอีกครั้ง';b.onclick=()=>{reset();$('game').scrollIntoView({block:'start'})};r.append(b);
+  r.scrollIntoView({block:'start'});
+}
+function addCertificateForm(result){
+  const form=document.createElement('form');form.className='certificate-form';
+  const label=document.createElement('label');label.htmlFor='learnerName';label.textContent='ชื่อสำหรับเกียรติบัตร';
+  const input=document.createElement('input');input.id='learnerName';input.required=true;input.maxLength=80;input.autocomplete='name';input.placeholder='กรอกชื่อของคุณ';
+  const b=document.createElement('button');b.type='submit';b.className='primary';b.textContent='สร้างเกียรติบัตร';
+  form.append(label,input,b);
+  form.onsubmit=e=>{
+    e.preventDefault();const name=input.value.trim();
+    if(!name){input.setCustomValidity('กรุณากรอกชื่อ');input.reportValidity();return}
+    $('certificateName').textContent=name;
+    $('certificateScore').textContent=`พัตต์ทั้งหมด ${completedRound.shots} ครั้ง`;
+    $('certificateDifficulty').textContent=`ผ่านกิจกรรม ${completedRound.total} ข้อ · เวลา ${completedRound.time} วินาที`;
+    $('certificateDate').textContent=`วันที่ ${completedRound.date}`;
+    $('certificateDialog').showModal();
+  };
+  input.oninput=()=>input.setCustomValidity('');result.append(form);
+}
+$('printCertificate').onclick=()=>window.print();
+$('certificateDialog').onclick=e=>{
+  if(e.target!==$('certificateDialog'))return;
+  const rect=$('certificateDialog').getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)$('certificateDialog').close();
+};
+
+$('shoot').onclick=shoot;$('next').onclick=()=>{
+ if(phase!=='cleared')return;
+ if(questionIndex<round.length-1){questionIndex++;loadQuestion()}
+ else showResult();
+};$('restart').onclick=reset;
+$('angle').oninput=controls;
+canvas.onpointerdown=e=>{
+  if(phase!=='aim')return;
+  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  $('angle').value=Math.atan2(x-ball.x,ball.y-y)*180/Math.PI;controls();
+};
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&e.target===document.body&&!$('certificateDialog').open){e.preventDefault();shoot()}
+});
+document.addEventListener('visibilitychange',()=>{lastTime=performance.now()});
+reset();
+</script></html>
